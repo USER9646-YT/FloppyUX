@@ -1,6 +1,8 @@
 #ifndef _UNISTD_H
 #define _UNISTD_H
 
+#ifndef __KERNEL__
+
 #include <sys/stat.h>
 #include <sys/ioctl.h>
 #include <sys/utsname.h>
@@ -169,5 +171,7 @@ static inline void _exit(int code) {
 }
 
 int execvp(const char *file, char *const argv[]);
+
+#endif
 
 #endif

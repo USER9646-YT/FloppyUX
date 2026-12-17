@@ -2,6 +2,8 @@
 #include <fcntl.h>
 #include "ulib.h"
 #include "pwd.h"
+#include <sys/stat.h>
+#include <dirent.h>
 
 static void mode_string(unsigned int m, char *s) {
     s[0] = S_ISDIR(m) ? 'd' : S_ISLNK(m) ? 'l' : S_ISCHR(m) ? 'c' : '-';

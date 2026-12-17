@@ -8,8 +8,9 @@ SECTIONS
     .text BLOCK(4K) : ALIGN(4K)
     {
         *(.multiboot)
-        *(.text)
+        *(.text*)
     }
+    _etext = .;
 
     .rodata BLOCK(4K) : ALIGN(4K)
     {
@@ -18,14 +19,16 @@ SECTIONS
 
     .data BLOCK(4K) : ALIGN(4K)
     {
-        *(.data)
+        *(.data*)
     }
+    _edata = .;
 
     .bss BLOCK(4K) : ALIGN(4K)
     {
         *(COMMON)
-        *(.bss)
+        *(.bss*)
     }
 
-    _kernel_end = .;
+    _end = .;
+    _kernel_end = _end; /* old name, kept for existing users */
 }

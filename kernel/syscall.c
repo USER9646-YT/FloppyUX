@@ -329,12 +329,50 @@ static void fill_field(char *dst, const char *src) {
     memcpy(dst, src, strlen(src) + 1);              // every field has 65 bytes
 }
 
+static char hostname[65] = OS_NODENAME;
+
+// Takes the first line, drops trailing whitespace; an empty result keeps the old name
+static void hostname_set(const char *s, uint32_t len) {
+    char tmp[65];
+    uint32_t n = 0;
+
+    while (n < len && n < 64 && s[n] && s[n] != '\n' && s[n] != '\r') {
+        tmp[n] = s[n];
+        n++;
+    }
+    while (n > 0 && (tmp[n - 1] == ' ' || tmp[n - 1] == '\t')) n--;
+    if (n == 0) return;
+
+    memcpy(hostname, tmp, n);
+    hostname[n] = '\0';
+}
+
+void hostname_load(const char *path) {
+    int err = 0;
+    struct vfs_file *f = vfs_file_open(path, O_RDONLY, &err);
+    if (!f) return;
+
+    char buf[65];
+    int n = vfs_file_read(f, buf, 64);
+    vfs_file_put(f);
+    if (n > 0) hostname_set(buf, (uint32_t)n);
+}
+
+static int sys_sethostname(const char *uname_str, uint32_t len) {
+    if (current->uid != 0) return -EPERM;
+    if (len == 0 || len > 64) return -EINVAL;
+    if (!paging_check_user((uint32_t)(uintptr_t)uname_str, len, 0)) return -EFAULT;
+
+    hostname_set(uname_str, len);
+    return 0;
+}
+
 static int sys_uname(struct utsname *u) {
     if (!paging_check_user((uint32_t)(uintptr_t)u, sizeof(*u), 1)) return -EFAULT;
 
     memset(u, 0, sizeof(*u));
     fill_field(u->sysname,  OS_SYSNAME);
-    fill_field(u->nodename, OS_NODENAME);
+    fill_field(u->nodename, hostname);
     fill_field(u->release,  OS_RELEASE);
     fill_field(u->version,  OS_VERSION);
     fill_field(u->machine,  OS_MACHINE);

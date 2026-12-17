@@ -1,6 +1,8 @@
 #include <unistd.h>
 #include <fcntl.h>
 #include "ulib.h"
+#include <sys/wait.h>
+#include <sys/ioctl.h>
 
 #define MAX_ARGS 15
 #define MAX_CMDS 8
@@ -173,7 +175,7 @@ static int builtin(struct cmd *c) {
     }
     if (streq(argv[0], "pwd")) {
         char cwd[128];
-        if (getcwd(cwd, sizeof(cwd)) > 0) { puts(cwd); puts("\n"); }
+        if (getcwd(cwd, sizeof(cwd)) != NULL) { puts(cwd); puts("\n"); }
         return 0;
     }
     return -1;

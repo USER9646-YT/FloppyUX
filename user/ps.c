@@ -1,5 +1,7 @@
 #include <unistd.h>
 #include "ulib.h"
+#include <sys/procinfo.h>
+#include <unistd.h>
 
 static void put_num(int v, int width) {
     char t[12];

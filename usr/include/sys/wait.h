@@ -2,7 +2,9 @@
 #define _SYS_WAIT_H
 
 #include <sys/types.h>
+#ifndef __KERNEL__
 #include <unistd.h>
+#endif
 
 #ifdef __cplusplus
 extern "C" {
@@ -58,13 +60,15 @@ extern "C" {
 #define WIFCONTINUED(s) ((s) == _WCONTINUED)
 #endif
 
-/* Provide wait() as an inline wrapper around your unistd.h waitpid() */
+#ifndef __KERNEL__
+// Provide wait() as an inline wrapper around the unistd.h waitpid()
 // static inline pid_t wait(int *stat_loc) {
 //     return waitpid(-1, stat_loc, 0);
 // }
+#endif
 
 #ifdef __cplusplus
 }
 #endif
 
-#endif /* _SYS_WAIT_H */
+#endif

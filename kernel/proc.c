@@ -363,18 +363,17 @@ out:
     return ret;
 }
 
-static void panic_init_exit(int code) {
+static void panic(const char *msg) {
     __asm__ volatile ("cli");
-    terminal_setcolor(VGA_WHITE, VGA_RED);
-    kprintf("\nKernel panic - not syncing: attempted to kill init! (exit code %d)\n", code);
-    kprintf("System halted.\n");
-    for (;;) __asm__ volatile ("hlt");
+    kprintf("Kernel panic: %s\n", msg);
+    kprintf("In swapper task - not syncing\n");
+    for (;;) __asm__ volatile ("cli; hlt");
 }
 
 void proc_exit(int code) {
     struct process *p = current;
 
-    if (p->pid == 1) panic_init_exit(code);
+    if (p->pid == 1) panic("Attempted to kill init!");
 
     p->exit_code = code;
 

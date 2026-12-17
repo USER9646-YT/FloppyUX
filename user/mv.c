@@ -1,5 +1,6 @@
 #include <unistd.h>
 #include <errno.h>
+#include <stdio.h>
 #include "ulib.h"
 #include "fsutil.h"
 

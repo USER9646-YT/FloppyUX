@@ -18,7 +18,7 @@ Its shell:
 sh - FloppyUX shell (/bin/sh) based off what was formerly called UserShell (now FUSH, Fast and Usable shell in the main USR/UX operating system)
 
 Its C library:
-Who the hell needs a libc (for now)? We have the kernel headers at usr/.
+libc/ (there are possible mismatches with the libc and the kernel headers)
 
 It also has a VI-like editor which is just called "vi"
 
@@ -34,14 +34,14 @@ make bootsys - Runs
 
 Specs needed for USR/UX 2 to work:
 Storage:         Floppy (USB/integrated)
-Memory:          2-4 MB of RAM minimum.
-Processor:       i486DX minimum
+Memory:          2-4 MB of RAM minimum
+Processor:       i486SX minimum
 Video card:      Any VGA and EGA card can work with that mistake of a UNIX
-Minimum storage: 1.44 MB.
+Minimum storage: 1.44 MB
 Computer:        mid-late 90s recommended, early-mid 2000s not recommended but stil usable
 Boot type:       MBR BIOS ONLY!!!
 
-This project is licensed under the GNU General Public License V2 because GPL won.
+This project is licensed under the GNU General Public License V2
 
 Linux is a trademark of Linus Torvalds
 MINIX is a trademark of Andrew S. Tanenbaum

@@ -1,6 +1,8 @@
 #include <unistd.h>
 #include <fcntl.h>
 #include "ulib.h"
+#include <sys/ioctl.h>
+#include <unistd.h>
 
 #define MAX_LINES  1000
 #define LINE_LEN   200          // longest line: 199 characters

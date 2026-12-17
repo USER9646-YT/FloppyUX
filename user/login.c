@@ -4,6 +4,7 @@
 #include "sha256.h"
 #include "pwd.h"
 #include "kernel/syscall.h"
+#include <sys/ioctl.h>
 
 static int read_line(char *buf, int max) {
     int n = read(0, buf, (unsigned int)(max - 1));

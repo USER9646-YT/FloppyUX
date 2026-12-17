@@ -1,9 +1,13 @@
 #ifndef FSUTIL_H
 #define FSUTIL_H
 
+#ifndef __KERNEL__
+
 #include <unistd.h>
 #include <fcntl.h>
 #include "ulib.h"
+#include <sys/stat.h>
+#include <dirent.h>
 
 #define PATH_BUF 256
 #define MAX_DEPTH 8
@@ -143,5 +147,7 @@ static inline int fs_remove_tree(const char *prog, const char *path, int recursi
     if (r < 0) { eprint(prog, path, r); return -1; }
     return 0;
 }
+
+#endif
 
 #endif

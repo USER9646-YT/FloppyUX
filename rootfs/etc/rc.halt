@@ -1,3 +1,4 @@
-echo "[rc.halt] the system is going down for power off now"
+echo "[rc.halt] the system is going down for system halt NOW!"
+sleep 0.5
 sync
 poweroff

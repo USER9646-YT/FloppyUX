@@ -3,7 +3,8 @@
 #include <signal.h>
 #include <time.h>
 #include "ulib.h"
-#include "pwd.h"                /* read_whole(), copy_str() */
+#include "pwd.h"                // read_whole(), copy_str()
+#include <sys/wait.h>
 
 #define MAX_ENTRIES   16
 #define MAX_ARGS       8

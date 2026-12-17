@@ -1,5 +1,8 @@
 # runs once at boot, before the first runlevel
-echo "[rc.sysinit] kernel mounted / and /dev already"
+echo "[rc.sysinit] kernel mounted / already"
+sleep 0.2
+echo "[rc.sysinit] Mounting /dev"
+mount -t devfs devfs /dev
 sleep 0.2
 echo "[rc.sysinit] Mounting /tmp"
 mount -t ramfs ramfs /tmp

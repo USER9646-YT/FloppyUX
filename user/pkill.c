@@ -1,6 +1,8 @@
 #include <unistd.h>
 #include "ulib.h"
 #include "sigutil.h"
+#include <sys/procinfo.h>
+#include <unistd.h>
 
 int main(int argc, char **argv) {
     int sig = SIGTERM, i = 1;

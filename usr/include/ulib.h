@@ -14,9 +14,13 @@ static inline int streq(const char *a, const char *b) {
     return *a == *b;
 }
 
+#ifndef _STDIO_H
+
 static inline void puts(const char *s) {
     write(1, s, ustrlen(s));
 }
+
+#endif
 
 static inline void print_int(int v) {
     char buf[12];

@@ -1,5 +1,7 @@
 #include <unistd.h>
 #include "ulib.h"
+#include <sys/utsname.h>
+#include <unistd.h>
 
 #ifndef OS_OPERATING_SYSTEM
 #define OS_OPERATING_SYSTEM "FloppyUX"
